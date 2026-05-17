@@ -1,0 +1,140 @@
+openapi: 3.0.3
+info:
+  title: Shin-Lang Learning Service
+  version: "1.0.0"
+  description: |
+    Quản lý từ vựng (vocabulary), ngữ pháp, kanji, bài tập.
+    Tất cả endpoint dưới `/api/v1/*` đều yêu cầu JWT.
+    Header `Accept-Language: vi|en|ja|zh` quyết định ngôn ngữ UI trả về.
+servers:
+  - url: http://localhost
+    description: Local Traefik gateway
+  - url: http://localhost:8082
+    description: Direct (bypass gateway)
+tags:
+  - name: vocabulary
+security:
+  - bearerAuth: []
+paths:
+  /healthz:
+    get:
+      summary: Health check
+      security: []
+      responses: { "200": { description: OK } }
+  /api/v1/vocabulary:
+    get:
+      tags: [vocabulary]
+      summary: Liệt kê từ vựng (có lọc & phân trang)
+      parameters:
+        - $ref: "#/components/parameters/AcceptLanguage"
+        - { name: learn, in: query, schema: { type: string, enum: [en, ja, zh] }, description: Ngôn ngữ học }
+        - { name: category, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: page_size, in: query, schema: { type: integer, default: 20, maximum: 100 } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/VocabularyList" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    post:
+      tags: [vocabulary]
+      summary: Tạo mục từ vựng
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/VocabularyUpsert" }
+      responses:
+        "201": { description: Created }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /api/v1/vocabulary/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      tags: [vocabulary]
+      summary: Chi tiết từ vựng
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Vocabulary" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    put:
+      tags: [vocabulary]
+      summary: Cập nhật từ vựng
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/VocabularyUpsert" }
+      responses:
+        "200": { description: Updated }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      tags: [vocabulary]
+      summary: Xóa từ vựng
+      responses:
+        "200": { description: Deleted }
+        "404": { $ref: "#/components/responses/NotFound" }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+  parameters:
+    AcceptLanguage:
+      name: Accept-Language
+      in: header
+      schema: { type: string, enum: [vi, en, ja, zh], default: vi }
+  schemas:
+    Vocabulary:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        language: { type: string }
+        word: { type: string }
+        reading: { type: string }
+        category: { type: string }
+        meaning: { type: string, description: Nghĩa theo UI lang }
+        example: { type: string }
+    VocabularyList:
+      type: object
+      properties:
+        message: { type: string }
+        ui_lang: { type: string }
+        total: { type: integer }
+        page: { type: integer }
+        page_size: { type: integer }
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/Vocabulary" }
+    VocabularyUpsert:
+      type: object
+      required: [language, word]
+      properties:
+        language: { type: string, enum: [en, ja, zh] }
+        word: { type: string }
+        reading: { type: string }
+        category: { type: string }
+        meaning_vi: { type: string }
+        meaning_en: { type: string }
+        meaning_ja: { type: string }
+        meaning_zh: { type: string }
+        example: { type: string }
+    Error:
+      type: object
+      properties:
+        error: { type: string }
+        detail: { type: string }
+  responses:
+    BadRequest:
+      description: Dữ liệu không hợp lệ
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    Unauthorized:
+      description: Không xác thực được
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    NotFound:
+      description: Không tìm thấy
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
