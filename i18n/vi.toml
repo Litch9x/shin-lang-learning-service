@@ -1,0 +1,29 @@
+[error.missing_token]
+other = "Thiếu token xác thực"
+
+[error.invalid_token]
+other = "Token không hợp lệ hoặc đã hết hạn"
+
+[error.invalid_payload]
+other = "Dữ liệu gửi lên không hợp lệ"
+
+[error.invalid_id]
+other = "ID không hợp lệ"
+
+[error.not_found]
+other = "Không tìm thấy"
+
+[error.internal]
+other = "Lỗi máy chủ nội bộ"
+
+[vocabulary.list_success]
+other = "Lấy danh sách từ vựng thành công"
+
+[vocabulary.create_success]
+other = "Tạo từ vựng thành công"
+
+[vocabulary.update_success]
+other = "Cập nhật từ vựng thành công"
+
+[vocabulary.delete_success]
+other = "Xóa từ vựng thành công"

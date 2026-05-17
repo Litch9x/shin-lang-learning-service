@@ -1,0 +1,29 @@
+[error.missing_token]
+other = "Missing authentication token"
+
+[error.invalid_token]
+other = "Invalid or expired token"
+
+[error.invalid_payload]
+other = "Invalid request payload"
+
+[error.invalid_id]
+other = "Invalid ID"
+
+[error.not_found]
+other = "Not found"
+
+[error.internal]
+other = "Internal server error"
+
+[vocabulary.list_success]
+other = "Vocabulary list retrieved successfully"
+
+[vocabulary.create_success]
+other = "Vocabulary created successfully"
+
+[vocabulary.update_success]
+other = "Vocabulary updated successfully"
+
+[vocabulary.delete_success]
+other = "Vocabulary deleted successfully"

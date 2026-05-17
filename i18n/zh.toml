@@ -1,0 +1,29 @@
+[error.missing_token]
+other = "缺少认证令牌"
+
+[error.invalid_token]
+other = "令牌无效或已过期"
+
+[error.invalid_payload]
+other = "请求数据无效"
+
+[error.invalid_id]
+other = "ID无效"
+
+[error.not_found]
+other = "未找到"
+
+[error.internal]
+other = "服务器内部错误"
+
+[vocabulary.list_success]
+other = "成功获取词汇列表"
+
+[vocabulary.create_success]
+other = "成功创建词汇"
+
+[vocabulary.update_success]
+other = "成功更新词汇"
+
+[vocabulary.delete_success]
+other = "成功删除词汇"

@@ -1,0 +1,29 @@
+[error.missing_token]
+other = "認証トークンがありません"
+
+[error.invalid_token]
+other = "トークンが無効または期限切れです"
+
+[error.invalid_payload]
+other = "リクエストデータが無効です"
+
+[error.invalid_id]
+other = "IDが無効です"
+
+[error.not_found]
+other = "見つかりません"
+
+[error.internal]
+other = "サーバー内部エラー"
+
+[vocabulary.list_success]
+other = "語彙リストの取得に成功しました"
+
+[vocabulary.create_success]
+other = "語彙の作成に成功しました"
+
+[vocabulary.update_success]
+other = "語彙の更新に成功しました"
+
+[vocabulary.delete_success]
+other = "語彙の削除に成功しました"
