@@ -1,0 +1,3 @@
+DROP TABLE IF EXISTS kanjis;
+DROP TABLE IF EXISTS grammars;
+DROP TABLE IF EXISTS vocabularies;
